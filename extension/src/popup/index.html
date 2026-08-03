@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Visual AI Agent</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <h1>Visual AI Agent</h1>
+        <label class="toggle">
+          <input type="checkbox" id="enabledToggle" />
+          <span>Tracking enabled</span>
+        </label>
+      </header>
+
+      <section class="popup__status">
+        <div class="status-row">
+          <span>Session</span>
+          <span id="sessionId">—</span>
+        </div>
+        <div class="status-row">
+          <span>Buffered events</span>
+          <span id="bufferedCount">0</span>
+        </div>
+        <div class="status-row">
+          <span>Backend</span>
+          <span id="backendStatus">checking…</span>
+        </div>
+      </section>
+
+      <section class="popup__settings">
+        <label for="backendUrl">Backend URL</label>
+        <input id="backendUrl" type="text" placeholder="http://localhost:8000" />
+        <button id="saveBackendUrl">Save</button>
+      </section>
+
+      <footer>
+        <a id="openDashboard" href="#" target="_blank">Open dashboard</a>
+      </footer>
+    </main>
+    <script type="module" src="popup.ts"></script>
+  </body>
+</html>
