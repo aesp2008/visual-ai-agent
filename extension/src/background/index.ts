@@ -10,12 +10,14 @@
 import { CONFIG } from '../shared/config';
 import { registerActivityTracking } from './activityTracker';
 import { registerMessageRouter } from './messageRouter';
+import { registerScreenshotCapture } from './screenshotCapture';
 import { eventBuffer } from './eventBuffer';
 
 const FLUSH_ALARM = 'visual-ai-agent-flush';
 
 registerActivityTracking();
 registerMessageRouter();
+registerScreenshotCapture();
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.alarms.create(FLUSH_ALARM, {
