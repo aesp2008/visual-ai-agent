@@ -15,12 +15,28 @@ class EventBuffer {
   async add(event: BufferedEvent): Promise<void> {
     const stored = await chrome.storage.local.get(CONFIG.STORAGE_KEYS.EVENT_BUFFER);
     const buffer: BufferedEvent[] = stored[CONFIG.STORAGE_KEYS.EVENT_BUFFER] ?? [];
+
+    if (this.isDuplicateOfLast(buffer, event)) {
+      return;
+    }
+
     buffer.push(event);
     await chrome.storage.local.set({ [CONFIG.STORAGE_KEYS.EVENT_BUFFER]: buffer });
 
     if (buffer.length >= CONFIG.MAX_BUFFERED_EVENTS) {
       await this.flush();
     }
+  }
+
+  /**
+   * Collapses consecutive identical events (e.g. repeated scroll ticks on
+   * the same URL) into one, so a burst of near-identical activity doesn't
+   * dominate the timeline with noise. Distinct events are never dropped.
+   */
+  private isDuplicateOfLast(buffer: BufferedEvent[], event: BufferedEvent): boolean {
+    const last = buffer[buffer.length - 1];
+    if (!last || last.type !== event.type) return false;
+    return last.url === (event as { url?: string | null }).url;
   }
 
   async flush(): Promise<void> {
