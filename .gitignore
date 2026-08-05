@@ -1,1 +1,38 @@
-\n# Node\nnode_modules/\ndist/\nbuild/\n*.local\n\n# Python\n__pycache__/\n*.pyc\n.venv/\nvenv/\n*.egg-info/\n\n# Env\n.env\n.env.*\n!.env.example\n\n# Database\n*.db\n*.sqlite3\nbackend/data/\n\n# Screenshots (stored data, not source)\nbackend/storage/screenshots/*\n!backend/storage/screenshots/.gitkeep\n\n# Chrome extension build output\nextension/dist/\n\n# OS / editor\n.DS_Store\nThumbs.db\n.vscode/\n.idea/\n\n# Logs\n*.log\n
+# Node
+node_modules/
+dist/
+build/
+*.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite3
+backend/data/
+
+# Screenshots (stored data, not source)
+backend/storage/screenshots/*
+!backend/storage/screenshots/.gitkeep
+
+# Chrome extension build output
+extension/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
