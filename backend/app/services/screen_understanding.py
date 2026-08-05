@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session as DbSession
 
 from app.models import ActivitySummary, Screenshot
+from app.services.ai import ScreenContext, get_provider
 from app.services.ocr import extract_text
 from app.services.storage import storage_backend
 
@@ -8,10 +9,11 @@ from app.services.storage import storage_backend
 def describe_screenshot(db: DbSession, screenshot: Screenshot) -> ActivitySummary:
     """Generates and persists a semantic description for a captured screenshot.
 
-    Runs OCR against the stored image when Tesseract is available; the
-    description itself is still a minimal title/URL heuristic here and is
-    replaced by the pluggable local/OpenAI provider in feature/ai-summary,
-    which will consume `ocr_text` as one of its inputs.
+    Runs OCR against the stored image (when Tesseract is available) and
+    feeds the result, along with title/URL, to the active AI provider —
+    the local rule-based summarizer by default, or OpenAI when configured
+    (see app/services/ai/). This is the "Visual AI Understanding" step:
+    it turns a raw screenshot into a short, searchable description.
     """
     ocr_text = None
     try:
@@ -20,7 +22,9 @@ def describe_screenshot(db: DbSession, screenshot: Screenshot) -> ActivitySummar
     except FileNotFoundError:
         pass
 
-    description = f"Viewing {screenshot.title or screenshot.url}"
+    provider = get_provider()
+    context = ScreenContext(url=screenshot.url, title=screenshot.title, ocr_text=ocr_text)
+    description = provider.describe(context)
 
     summary = ActivitySummary(
         session_id=screenshot.session_id,
@@ -29,7 +33,7 @@ def describe_screenshot(db: DbSession, screenshot: Screenshot) -> ActivitySummar
         title=screenshot.title,
         description=description,
         ocr_text=ocr_text,
-        provider="local",
+        provider=provider.name,
     )
     db.add(summary)
     db.flush()
