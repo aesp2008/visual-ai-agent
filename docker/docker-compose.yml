@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend-data:/app/data
+      - backend-screenshots:/app/storage/screenshots
+    environment:
+      DATABASE_URL: sqlite:///./data/visual_ai_agent.db
+      CORS_ORIGINS: http://localhost:5173
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/dashboard.Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend-data:
+  backend-screenshots:
